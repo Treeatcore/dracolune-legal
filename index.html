@@ -29,6 +29,11 @@
     th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:14px}
     th{background:rgba(255,255,255,.06);font-weight:600;color:#fff}
     tr:last-child th,tr:last-child td{border-bottom:none}
+    .button,button{display:inline-block;border:0;border-radius:999px;background:var(--accent);color:#2a1c08;font:inherit;font-weight:700;padding:12px 20px;cursor:pointer}
+    label{display:block;margin:14px 0 4px;font-weight:600}
+    input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+    :focus-visible{outline:3px solid #fff;outline-offset:2px}
+    [hidden]{display:none}
     footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center;padding-top:10px}
     @media (max-width:640px){.wrap{padding:20px 12px 56px}section,header{padding:14px}h2{font-size:16px}}
   </style>
@@ -42,9 +47,9 @@
     <main>
       <section>
         <h2><span class="dot"></span>1. Responsable du traitement</h2>
-<p>Le responsable du traitement est <strong>Kropfitsch Thomas</strong> (micro-entreprise, marque Treeatcore), situé au <strong>6 rue d'Armaillé, 75017 Paris, France</strong>.</p>
-<p>Contact : <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a></p>
-<div class="callout"><strong>En bref :</strong> Dracolune est un jeu où l'on élève un petit dragon. Il n'y a <strong>pas de compte à créer</strong>, pas de discussion entre joueurs, et nous n'avons <strong>aucun serveur</strong> : ta partie est enregistrée sur ton téléphone. Les seules données traitées en dehors du téléphone le sont par les services de publicité et d'achat décrits ci-dessous.</div>
+<p>Le responsable du traitement est <strong>Kropfitsch Thomas EI</strong> (entrepreneur individuel, micro-entreprise, marque Treeatcore), situé au <strong>6 rue d'Armaillé, 75017 Paris, France</strong>.</p>
+<p>Contact : <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a> ou <a href="tel:+33633384023">+33 6 33 38 40 23</a></p>
+<div class="callout"><strong>En bref :</strong> Dracolune est un jeu où l'on élève un petit dragon. Il n'y a <strong>pas de compte à créer</strong>, pas de discussion entre joueurs, et nous n'avons <strong>aucun serveur</strong> : ta partie est enregistrée sur ton téléphone. Les seules données traitées en dehors du téléphone le sont par les services décrits ci-dessous, surtout la publicité. Le jeu ne propose <strong>aucun achat pour le moment</strong>.</div>
       </section>
 
       <section>
@@ -56,16 +61,23 @@
 <p>Au premier lancement, le jeu demande une année de naissance. Elle sert uniquement à calculer une <strong>tranche d'âge</strong> (moins de 13 ans, 13 à 15 ans, 16 ans et plus), puis elle est oubliée. Seule la tranche d'âge est enregistrée avec les données de jeu. Si la réponse est « Je ne sais pas », le joueur est traité comme un enfant.</p>
 <p>La tranche d'âge ne nous est pas envoyée. Elle détermine les réglages de protection transmis au service publicitaire (voir la partie 3).</p>
 <h3>2.3 Publicité (Google AdMob)</h3>
-<p>Quand le jeu charge ou affiche une publicité, Google peut traiter des données techniques : adresse IP, informations sur l'appareil, interactions avec la publicité, mesures de performance, signaux de lutte contre la fraude et, selon l'âge et les choix du joueur, l'identifiant publicitaire de l'appareil.</p>
+<p>Le jeu peut préparer une publicité à l'avance, pour qu'elle soit prête si le joueur la demande. Quand il en charge ou en affiche une, Google peut traiter des données techniques : adresse IP, informations sur l'appareil, interactions avec la publicité, mesures de performance, signaux de lutte contre la fraude et, selon l'âge et les choix du joueur, l'identifiant publicitaire de l'appareil.</p>
 <h3>2.4 Choix de consentement (Google UMP)</h3>
-<p>Pour les joueurs de 16 ans et plus, là où la réglementation l'exige, un message de Google recueille le choix concernant l'utilisation des données pour la publicité. Ce choix est enregistré sur l'appareil et transmis aux services publicitaires.</p>
+<p>Pour les joueurs de 16 ans et plus, là où la réglementation l'exige, un message de Google recueille le choix concernant l'utilisation des données pour la publicité. Ce choix est enregistré sur l'appareil (statut et « chaîne de consentement », un code qui résume les réponses) et transmis aux services publicitaires. Là où ce message est exigé, aucune publicité n'est demandée avant une réponse.</p>
 <h3>2.5 Achats (Google Play et RevenueCat)</h3>
-<p>Le jeu peut proposer des achats facultatifs. Le paiement est traité par Google Play : nous ne recevons jamais le numéro de carte. <strong>RevenueCat</strong> vérifie les achats et permet de les restaurer ; ce service traite l'historique des achats du jeu et un identifiant technique anonyme.</p>
+<p><strong>Le jeu ne propose aucun achat pour le moment</strong> et n'envoie donc rien à RevenueCat. Ce qui suit s'appliquera si des achats facultatifs sont ajoutés plus tard. Le paiement est traité par Google Play : nous ne recevons jamais le numéro de carte. <strong>RevenueCat</strong> vérifie les achats et permet de les restaurer ; ce service traite les achats faits dans le jeu, le jeton d'achat fourni par Google, un identifiant technique pseudonyme (un code créé au hasard, sans nom ni e-mail), le type d'appareil, la version du système et la date de dernière connexion.</p>
 <h3>2.6 Notifications</h3>
 <p>Si elles sont autorisées, les notifications (« ton dragon a faim »…) sont programmées par le téléphone lui-même. Aucune donnée n'est envoyée pour cela.</p>
-<h3>2.7 Assistance</h3>
-<p>Si vous nous écrivez, nous utilisons votre adresse e-mail et votre message uniquement pour vous répondre.</p>
+<h3>2.7 Assistance et rétractation</h3>
+<p>Si vous nous écrivez, nous utilisons votre adresse e-mail et votre message uniquement pour vous répondre. Pour renoncer à un achat, nous avons besoin de votre nom, de votre e-mail et du numéro de commande. La page de rétractation n'envoie rien elle-même : elle prépare un e-mail que vous envoyez.</p>
 <p>Le jeu ne demande <strong>ni la position, ni le micro, ni l'appareil photo, ni les contacts, ni l'accès aux fichiers</strong>.</p>
+<h3>2.8 Informations obligatoires ou facultatives</h3>
+<ul>
+<li><strong>Année de naissance</strong> : il faut répondre pour jouer, mais « Je ne sais pas » est accepté. Le joueur a alors les protections prévues pour un enfant.</li>
+<li><strong>Consentement publicitaire</strong> : facultatif. Refuser n'empêche pas de jouer ; certaines publicités peuvent seulement ne plus être disponibles.</li>
+<li><strong>Achats, notifications et messages à l'assistance</strong> : facultatifs. Les données liées à un achat sont en revanche nécessaires pour le fournir et le restaurer.</li>
+</ul>
+<p>Nous ne prenons aucune décision automatisée ayant un effet juridique sur le joueur.</p>
       </section>
 
       <section>
@@ -77,7 +89,8 @@
 <tr><td><strong>16 ans et plus</strong></td><td>Publicités avec récompense et publicités plein écran, personnalisées ou non selon le choix de consentement.</td></tr>
 </tbody></table></div>
 <ul>
-<li>Les achats sont précédés d'une question destinée aux adultes.</li>
+<li>Avant 16 ans, le message de consentement n'est pas affiché et aucune publicité personnalisée n'est demandée, quoi qu'il arrive.</li>
+<li>Si des achats sont proposés plus tard, ils seront précédés d'une question destinée aux adultes.</li>
 <li>Le jeu ne demande pas le nom, l'adresse, l'école ni l'e-mail de l'enfant. Nous conseillons de ne pas donner au dragon le vrai nom complet de l'enfant.</li>
 </ul>
 <div class="callout"><strong>Parents :</strong> pour toute question, ou pour exercer les droits de votre enfant, écrivez-nous à <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>.</div>
@@ -92,7 +105,8 @@
 <tr><td>Afficher des publicités non personnalisées</td><td>Données techniques nécessaires à l’affichage, à la mesure et à la lutte contre la fraude</td><td>Intérêt légitime à financer le jeu gratuit, ou consentement lorsqu’il est requis</td></tr>
 <tr><td>Gérer le consentement</td><td>Choix de consentement</td><td>Obligation légale</td></tr>
 <tr><td>Fournir et restaurer les achats</td><td>Historique d’achat, identifiant technique</td><td>Exécution du contrat</td></tr>
-<tr><td>Répondre aux demandes</td><td>E-mail et message</td><td>Intérêt légitime</td></tr>
+<tr><td>Répondre aux demandes</td><td>E-mail et message</td><td>Intérêt légitime à aider les joueurs</td></tr>
+<tr><td>Traiter une rétractation ou un remboursement</td><td>Nom, e-mail, numéro de commande</td><td>Obligation légale</td></tr>
 </tbody></table></div>
       </section>
 
@@ -101,10 +115,10 @@
 <p>Nous ne vendons aucune donnée. Les prestataires suivants peuvent en traiter :</p>
 <ul>
 <li><strong>Google</strong> : publicité (AdMob), consentement (UMP), paiements et distribution (Google Play). <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Politique de Google</a></li>
-<li><strong>RevenueCat</strong> : vérification et restauration des achats. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">Politique de RevenueCat</a></li>
+<li><strong>RevenueCat</strong> : seulement si des achats sont proposés plus tard, pour les vérifier et les restaurer pour notre compte. Les données sont hébergées aux États-Unis. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">Politique de RevenueCat</a></li>
 </ul>
 <p>Lorsque les joueurs de 16 ans et plus donnent leur consentement, les partenaires publicitaires listés dans le message de consentement peuvent aussi recevoir des données.</p>
-<p class="callout">Certains prestataires peuvent se trouver hors de l'Union européenne. Les transferts reposent alors sur des mécanismes prévus par le RGPD (par exemple les clauses contractuelles types), selon leurs politiques.</p>
+<p class="callout">Google et RevenueCat peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis. Ces transferts sont encadrés par les garanties prévues dans leurs contrats et leurs politiques (par exemple les clauses contractuelles types). Vous pouvez nous écrire pour en savoir plus.</p>
       </section>
 
       <section>
@@ -119,7 +133,18 @@
       </section>
 
       <section>
-        <h2><span class="dot"></span>7. Vos choix</h2>
+        <h2><span class="dot"></span>7. Sécurité</h2>
+<ul>
+<li>Les données de jeu restent dans l'espace privé de l'application, que les autres applications ne peuvent pas lire sur un téléphone non modifié.</li>
+<li>Nous collectons le moins possible : ni compte, ni mot de passe, ni serveur de jeu.</li>
+<li>Les échanges avec Google et RevenueCat passent par des connexions chiffrées.</li>
+<li>Les e-mails reçus ne sont lus que par l'éditeur.</li>
+</ul>
+<p>Aucun système n'est infaillible. En cas d'incident touchant vos données, nous ferons les démarches prévues par la loi.</p>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>8. Vos choix</h2>
 <ul>
 <li><strong>Modifier le consentement</strong> : dans le jeu, Réglages, « Choix des publicités » (affiché lorsque la réglementation l'exige).</li>
 <li><strong>Refuser une publicité</strong> : les publicités avec récompense sont toujours facultatives.</li>
@@ -130,16 +155,17 @@
       </section>
 
       <section>
-        <h2><span class="dot"></span>8. Vos droits (RGPD)</h2>
+        <h2><span class="dot"></span>9. Vos droits (RGPD)</h2>
 <p>Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité, selon les cas, et vous pouvez retirer votre consentement à tout moment. Pour les exercer : <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>.</p>
+<p>En cas de doute sur l'identité du demandeur, nous pouvons demander une information complémentaire, uniquement pour protéger la demande.</p>
 <p>Comme nous n'avons ni compte joueur ni serveur, nous ne pouvons généralement pas retrouver un joueur à partir de sa partie : les données de jeu se consultent et s'effacent directement sur le téléphone.</p>
 <p>Vous pouvez aussi déposer une réclamation auprès de la <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
       </section>
 
       <section>
-        <h2><span class="dot"></span>9. Modification de la politique</h2>
+        <h2><span class="dot"></span>10. Modification de la politique</h2>
 <p>Cette politique peut évoluer avec le jeu ou la loi. La date « En vigueur » est alors mise à jour.</p>
-<p>CGU et mentions légales : <a href="https://treeatcore.github.io/dracolune-legal/cgu.html">consulter la page dédiée</a>.</p>
+<p>CGU, conditions de vente et mentions légales : <a href="https://treeatcore.github.io/dracolune-legal/cgu.html">consulter la page dédiée</a>.</p>
       </section>
     </main>
     <footer>&copy; Dracolune — Politique de confidentialité</footer>
