@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Politique de confidentialité — Dracolune</title>
+  <script>
+    // Langue : celle de l'adresse (?lang=en), sinon celle du navigateur. Rien n'est enregistré.
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      document.documentElement.lang = q === 'fr' || q === 'en' ? q : /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
+      document.documentElement.className = 'js';
+    })();
+  </script>
   <style>
     :root{--bg:#0e0a2a;--text:#e5e7eb;--muted:#a5a3c4;--line:rgba(255,255,255,.12);--accent:#ffc861;--accent2:#ffe3a1;--shadow:0 10px 30px rgba(0,0,0,.35)}
     *{box-sizing:border-box}
@@ -34,15 +42,23 @@
     input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit}
     :focus-visible{outline:3px solid #fff;outline-offset:2px}
     [hidden]{display:none}
+    .lang{display:flex;justify-content:flex-end;margin:0 0 14px}
+    .lang div{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(30,24,72,.6)}
+    .lang a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--text);font-weight:700;font-size:15px}
+    .lang a:hover{text-decoration:none;background:rgba(255,255,255,.08)}
+    .lang a[aria-current]{background:var(--accent);color:#2a1c08}
+    .js[lang=fr] [data-lang=en],.js[lang=en] [data-lang=fr]{display:none}
     footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center;padding-top:10px}
     @media (max-width:640px){.wrap{padding:20px 12px 56px}section,header{padding:14px}h2{font-size:16px}}
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav class="lang" aria-label="Langue / Language"><div><a href="?lang=fr" lang="fr" data-to="fr">Français</a><a href="?lang=en" lang="en" data-to="en">English</a></div></nav>
+    <div data-lang="fr" lang="fr">
     <header>
       <h1>Politique de confidentialité</h1>
-      <p class="sub"><strong>Dracolune</strong> — En vigueur au <strong>29/12/2026</strong></p>
+      <p class="sub"><strong>Dracolune</strong> — En vigueur au <strong>30/12/2026</strong></p>
     </header>
     <main>
       <section>
@@ -91,7 +107,18 @@
 <ul>
 <li>Avant 16 ans, le message de consentement n'est pas affiché et aucune publicité personnalisée n'est demandée, quoi qu'il arrive.</li>
 <li>Si des achats sont proposés plus tard, ils seront précédés d'une question destinée aux adultes.</li>
+<li>Les liens qui sortent du jeu sont aussi derrière une question destinée aux adultes.</li>
 <li>Le jeu ne demande pas le nom, l'adresse, l'école ni l'e-mail de l'enfant. Nous conseillons de ne pas donner au dragon le vrai nom complet de l'enfant.</li>
+</ul>
+<h3>3.1 Information des parents (y compris selon la loi américaine COPPA)</h3>
+<ul>
+<li><strong>Ce qui est collecté auprès d'un enfant :</strong> nous ne collectons ni nom, ni coordonnées, ni photo, ni voix, ni position. Quand une publicité est chargée, Google reçoit des données techniques : adresse IP, informations et identifiants techniques de l'appareil, interactions avec la publicité. Le réglage « enfant » indique à Google de ne pas transmettre l'identifiant publicitaire.</li>
+<li><strong>À quoi cela sert :</strong> uniquement à afficher des publicités non personnalisées, limiter leur répétition, mesurer leur fonctionnement, sécuriser le service et lutter contre la fraude. Nous ne nous en servons pas pour contacter un enfant, établir un profil ou faire de la publicité comportementale : le réglage « enfant » envoyé avec ces demandes sert à l'empêcher.</li>
+<li><strong>Qui les reçoit :</strong> Google (AdMob), comme prestataire publicitaire. Pour ces publicités, nous ne partageons rien avec d'autres.</li>
+<li><strong>Rien n'est public :</strong> un enfant ne peut rien publier ni discuter avec d'autres joueurs dans le jeu.</li>
+<li><strong>Combien de temps :</strong> nous ne conservons aucune donnée d'enfant, car nous n'avons pas de serveur. Les données du téléphone disparaissent avec le jeu. Google applique ses propres <a href="https://policies.google.com/technologies/retention?hl=fr" target="_blank" rel="noopener noreferrer">durées de conservation</a>.</li>
+<li><strong>Vos droits de parent :</strong> vous pouvez demander à voir ou à supprimer les données de votre enfant, et refuser toute nouvelle collecte. Les données de jeu s'effacent dans les paramètres Android du téléphone ou en désinstallant le jeu. Pour arrêter tout échange avec le service publicitaire, coupez la connexion internet (le jeu fonctionne aussi sans) ou désinstallez le jeu. Nous vous aidons pour toute demande envoyée à l'adresse ci-dessous.</li>
+<li><strong>À qui s'adresser :</strong> Kropfitsch Thomas EI répond à toutes les questions des parents, y compris sur le rôle de Google : 6 rue d'Armaillé, 75017 Paris, France, <a href="tel:+33633384023">+33 6 33 38 40 23</a>, <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>.</li>
 </ul>
 <div class="callout"><strong>Parents :</strong> pour toute question, ou pour exercer les droits de votre enfant, écrivez-nous à <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>.</div>
       </section>
@@ -112,7 +139,7 @@
 
       <section>
         <h2><span class="dot"></span>5. Destinataires</h2>
-<p>Nous ne vendons aucune donnée. Les prestataires suivants peuvent en traiter :</p>
+<p>Nous ne vendons jamais de données contre de l'argent. Les prestataires suivants peuvent en traiter :</p>
 <ul>
 <li><strong>Google</strong> : publicité (AdMob), consentement (UMP), paiements et distribution (Google Play). <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Politique de Google</a></li>
 <li><strong>RevenueCat</strong> : seulement si des achats sont proposés plus tard, pour les vérifier et les restaurer pour notre compte. Les données sont hébergées aux États-Unis. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">Politique de RevenueCat</a></li>
@@ -163,12 +190,195 @@
       </section>
 
       <section>
-        <h2><span class="dot"></span>10. Modification de la politique</h2>
+        <h2><span class="dot"></span>10. Joueurs aux États-Unis</h2>
+<ul>
+<li>Selon l'État où vous vivez, la loi peut vous donner le droit de connaître, corriger, supprimer ou obtenir une copie de vos données, et de refuser la publicité ciblée. Exercer ces droits ne vous désavantage pas.</li>
+<li>Nous ne vendons jamais de données contre de l'argent. Dans certains États, partager des données techniques avec des partenaires publicitaires pour afficher des publicités personnalisées peut toutefois être considéré par la loi comme une « vente » ou un « partage ». Pour les joueurs qui indiquent avoir moins de 16 ans, aucune publicité personnalisée n'est demandée.</li>
+<li><strong>Pour refuser :</strong> utilisez « Choix des publicités » dans les Réglages du jeu lorsqu'il est affiché, supprimez l'identifiant publicitaire dans les paramètres du téléphone, ou écrivez-nous à <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>. Si nous refusons une demande, vous pouvez nous demander de la réexaminer en répondant à notre message.</li>
+<li>L'information des parents d'enfants de moins de 13 ans (COPPA) se trouve au point 3.1.</li>
+</ul>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>11. Modification de la politique</h2>
 <p>Cette politique peut évoluer avec le jeu ou la loi. La date « En vigueur » est alors mise à jour.</p>
 <p>CGU, conditions de vente et mentions légales : <a href="https://treeatcore.github.io/dracolune-legal/cgu.html">consulter la page dédiée</a>.</p>
       </section>
     </main>
     <footer>&copy; Dracolune — Politique de confidentialité</footer>
+    </div>
+    <div data-lang="en" lang="en">
+    <header>
+      <h1>Privacy Policy</h1>
+      <p class="sub"><strong>Dracolune</strong> — Effective <strong>30 December 2026</strong></p>
+    </header>
+    <main>
+      <section>
+        <h2><span class="dot"></span>1. Who is responsible for your data</h2>
+<p>The data controller is <strong>Kropfitsch Thomas EI</strong> (French sole trader, Treeatcore brand), located at <strong>6 rue d'Armaillé, 75017 Paris, France</strong>.</p>
+<p>Contact: <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a> or <a href="tel:+33633384023">+33 6 33 38 40 23</a></p>
+<div class="callout"><strong>In short:</strong> Dracolune is a game where you raise a little dragon. There is <strong>no account to create</strong>, no chat between players, and we have <strong>no servers</strong>: your game is saved on your phone. The only data processed outside the phone is handled by the services described below, mainly for advertising. The game offers <strong>no purchases for now</strong>.</div>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>2. Data processed</h2>
+<h3>2.1 Game data (on the phone)</h3>
+<p>The dragon's name, its condition, the Sanctuary, the settings and the number of ads already seen are saved on the device. We have no access to them.</p>
+<p>If Android backup is turned on, the system may keep a copy in the device owner's Google account. That copy is managed by Google and we have no access to it either.</p>
+<h3>2.2 Year of birth</h3>
+<p>On first launch, the game asks for a year of birth. It is used only to work out an <strong>age group</strong> (under 13, 13 to 15, 16 and over) and is then forgotten. Only the age group is saved with the game data. If the answer is “I don't know”, the player is treated as a child.</p>
+<p>The age group is not sent to us. It determines the protection settings passed to the advertising service (see section 3).</p>
+<h3>2.3 Advertising (Google AdMob)</h3>
+<p>The game may prepare an ad in advance, so that it is ready if the player asks for it. When an ad is loaded or shown, Google may process technical data: IP address, device information, interactions with the ad, performance measurements, anti-fraud signals and, depending on the player's age and choices, the device's advertising ID.</p>
+<h3>2.4 Consent choices (Google UMP)</h3>
+<p>For players aged 16 and over, where the law requires it, a Google message asks for their choice about the use of data for advertising. That choice is saved on the device (status and “consent string”, a code that sums up the answers) and passed to the advertising services. Where this message is required, no ad is requested before an answer is given.</p>
+<h3>2.5 Purchases (Google Play and RevenueCat)</h3>
+<p><strong>The game offers no purchases for now</strong> and therefore sends nothing to RevenueCat. The following will apply if optional purchases are added later. Payment is handled by Google Play: we never receive the card number. <strong>RevenueCat</strong> checks purchases and allows them to be restored; it processes the purchases made in the game, the purchase token supplied by Google, a pseudonymous technical identifier (a randomly generated code, with no name or email), the device type, the system version and the last connection date.</p>
+<h3>2.6 Notifications</h3>
+<p>If allowed, notifications (“your dragon is hungry”…) are scheduled by the phone itself. No data is sent for this.</p>
+<h3>2.7 Support and withdrawal</h3>
+<p>If you write to us, we use your email address and your message only to reply to you. To withdraw from a purchase, we need your name, your email and the order number. The withdrawal page sends nothing itself: it prepares an email that you send.</p>
+<p>The game does <strong>not</strong> ask for access to <strong>location, microphone, camera, contacts or files</strong>.</p>
+<h3>2.8 Required or optional information</h3>
+<ul>
+<li><strong>Year of birth</strong>: an answer is needed to play, but “I don't know” is accepted. The player then gets the protections intended for a child.</li>
+<li><strong>Advertising consent</strong>: optional. Refusing does not prevent anyone from playing; some ads may simply no longer be available.</li>
+<li><strong>Purchases, notifications and support messages</strong>: optional. Data linked to a purchase is however needed to deliver and restore it.</li>
+</ul>
+<p>We make no automated decisions that have a legal effect on the player.</p>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>3. Protecting children</h2>
+<p>Dracolune is for all ages. The protections depend on the age group:</p>
+<div class="table-wrap" role="region" aria-label="Protections by age" tabindex="0"><table><thead><tr><th>Age</th><th>Ads</th></tr></thead><tbody>
+<tr><td><strong>Under 13, or age unknown</strong></td><td>Only ads the player chooses to watch to get a reward. Requests are flagged to Google as directed to a child, non-personalised, with content rated for general audiences.</td></tr>
+<tr><td><strong>13 to 15</strong></td><td>Only ads the player chooses to watch. Requests are flagged to Google as directed to a teenager, and are non-personalised.</td></tr>
+<tr><td><strong>16 and over</strong></td><td>Rewarded ads and full-screen ads, personalised or not depending on the consent choice.</td></tr>
+</tbody></table></div>
+<ul>
+<li>Under 16, the consent message is not shown and no personalised ad is requested, whatever happens.</li>
+<li>If purchases are offered later, a question meant for adults will come first.</li>
+<li>Links that leave the game are also behind a question meant for adults.</li>
+<li>The game does not ask for a child's name, address, school or email. We advise against giving the dragon a child's real full name.</li>
+</ul>
+<h3>3.1 Notice to parents (including under the US COPPA law)</h3>
+<ul>
+<li><strong>What is collected from a child:</strong> we collect no name, contact details, photo, voice or location. When an ad is loaded, Google receives technical data: IP address, device information and technical identifiers, and interactions with the ad. The “child” setting tells Google not to transmit the advertising ID.</li>
+<li><strong>What it is used for:</strong> only to show non-personalised ads, limit how often they are repeated, measure how they work, secure the service and prevent fraud. We do not use it to contact a child, build a profile or show behavioural advertising: the “child” setting sent with these requests is there to prevent that.</li>
+<li><strong>Who receives it:</strong> Google (AdMob), as the advertising provider. For these ads, we share nothing with anyone else.</li>
+<li><strong>Nothing is public:</strong> a child cannot publish anything or talk to other players in the game.</li>
+<li><strong>How long:</strong> we keep no data about children, as we have no servers. Data on the phone is deleted with the game. Google applies its own <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener noreferrer">retention periods</a>.</li>
+<li><strong>Your rights as a parent:</strong> you can ask to see or delete your child's data, and refuse any further collection. The game data can be deleted in the phone's Android settings or by uninstalling the game. To stop any exchange with the advertising service, turn off the internet connection (the game also works without it) or uninstall the game. We will help you with any request sent to the address below.</li>
+<li><strong>Who to contact:</strong> Kropfitsch Thomas EI answers all questions from parents, including those about Google's role: 6 rue d'Armaillé, 75017 Paris, France, <a href="tel:+33633384023">+33 6 33 38 40 23</a>, <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>.</li>
+</ul>
+<div class="callout"><strong>Parents:</strong> for any question, or to exercise your child's rights, write to us at <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>.</div>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>4. Purposes and legal bases</h2>
+<div class="table-wrap" role="region" aria-label="Purposes and legal bases" tabindex="0"><table><thead><tr><th>Purpose</th><th>Data</th><th>Legal basis (GDPR)</th></tr></thead><tbody>
+<tr><td>Run the game</td><td>Game data, on the device</td><td>Performance of the requested service</td></tr>
+<tr><td>Adapt the protections to the player's age</td><td>Age group</td><td>Legal obligation / legitimate interest in protecting minors</td></tr>
+<tr><td>Show personalised ads (16 and over)</td><td>Technical advertising data, advertising ID</td><td>Consent</td></tr>
+<tr><td>Show non-personalised ads</td><td>Technical data needed for display, measurement and fraud prevention</td><td>Legitimate interest in funding the free game, or consent where required</td></tr>
+<tr><td>Manage consent</td><td>Consent choices</td><td>Legal obligation</td></tr>
+<tr><td>Deliver and restore purchases</td><td>Purchase history, technical identifier</td><td>Performance of the contract</td></tr>
+<tr><td>Reply to requests</td><td>Email and message</td><td>Legitimate interest in helping players</td></tr>
+<tr><td>Handle a withdrawal or refund</td><td>Name, email, order number</td><td>Legal obligation</td></tr>
+</tbody></table></div>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>5. Who receives data</h2>
+<p>We never sell data for money. The following providers may process some:</p>
+<ul>
+<li><strong>Google</strong>: advertising (AdMob), consent (UMP), payments and distribution (Google Play). <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener noreferrer">Google's policy</a></li>
+<li><strong>RevenueCat</strong>: only if purchases are offered later, to check and restore them on our behalf. Data is hosted in the United States. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat's policy</a></li>
+</ul>
+<p>When players aged 16 and over give their consent, the advertising partners listed in the consent message may also receive data.</p>
+<p class="callout">Google and RevenueCat may process data outside the European Union, in particular in the United States. These transfers are covered by the safeguards set out in their contracts and policies (for example standard contractual clauses). You can write to us to find out more.</p>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>6. How long data is kept</h2>
+<ul>
+<li><strong>Game data and age group</strong>: until the app's data is deleted or the app is uninstalled.</li>
+<li><strong>Year of birth</strong>: not kept.</li>
+<li><strong>Consent</strong>: until it is changed, expires or the app is uninstalled.</li>
+<li><strong>Ads and purchases</strong>: for the periods set by Google and RevenueCat, and by our legal and accounting obligations.</li>
+<li><strong>Support</strong>: for as long as it takes to handle the request, then deleted once the messages are no longer useful.</li>
+</ul>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>7. Security</h2>
+<ul>
+<li>Game data stays in the app's private storage, which other apps cannot read on an unmodified phone.</li>
+<li>We collect as little as possible: no account, no password, no game server.</li>
+<li>Exchanges with Google and RevenueCat use encrypted connections.</li>
+<li>Emails we receive are read only by the publisher.</li>
+</ul>
+<p>No system is infallible. If an incident affects your data, we will take the steps required by law.</p>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>8. Your choices</h2>
+<ul>
+<li><strong>Change your consent</strong>: in the game's Settings, open the ad choices (shown where the law requires it).</li>
+<li><strong>Decline an ad</strong>: rewarded ads are always optional.</li>
+<li><strong>Advertising ID</strong>: it can be deleted or reset in the phone's Google settings.</li>
+<li><strong>Notifications</strong>: they can be turned off in the game's settings or the phone's settings.</li>
+<li><strong>Delete everything</strong>: delete the app's data in the Android settings, or uninstall the game. Any backup copy is managed in the Google account.</li>
+</ul>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>9. Your rights (GDPR)</h2>
+<p>Depending on the case, you have the right to access, correct, delete, restrict, object to and transfer your data, and you can withdraw your consent at any time. To exercise these rights: <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>.</p>
+<p>If we are unsure who is making a request, we may ask for more information, only to protect the request.</p>
+<p>As we have neither player accounts nor servers, we generally cannot identify a player from their game: game data is viewed and deleted directly on the phone.</p>
+<p>You can also file a complaint with the French data protection authority (<a href="https://www.cnil.fr/en" target="_blank" rel="noopener noreferrer">CNIL</a>) or with the authority in your country.</p>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>10. Players in the United States</h2>
+<ul>
+<li>Depending on the state you live in, the law may give you the right to know, correct, delete or obtain a copy of your data, and to opt out of targeted advertising. You will not be treated worse for exercising these rights.</li>
+<li>We never sell data for money. In some states, however, sharing technical data with advertising partners to show personalised ads may legally count as a “sale” or “sharing”. For players who tell us they are under 16, no personalised ad is requested.</li>
+<li><strong>To opt out:</strong> use the ad choices in the game's Settings when they are shown, delete the advertising ID in the phone's settings, or write to us at <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>. If we refuse a request, you can ask us to review it by replying to our message.</li>
+<li>The notice to parents of children under 13 (COPPA) is in section 3.1.</li>
+</ul>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>11. Changes to this policy</h2>
+<p>This policy may change with the game or the law. The “Effective” date is then updated.</p>
+<p>Terms of use, terms of sale and legal notice: <a href="https://treeatcore.github.io/dracolune-legal/cgu.html">see the dedicated page</a>.</p>
+      </section>
+    </main>
+    <footer>&copy; Dracolune — Privacy Policy</footer>
+    </div>
   </div>
+  <script>
+    (function () {
+      var root = document.documentElement, titles = { fr: 'Politique de confidentialité — Dracolune', en: 'Privacy Policy — Dracolune' };
+      function show(lang) {
+        root.lang = lang;
+        document.title = titles[lang];
+        document.querySelectorAll('[data-to]').forEach(function (a) {
+          if (a.dataset.to === lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      }
+      document.querySelectorAll('[data-to]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.to); history.replaceState(null, '', '?lang=' + a.dataset.to); });
+      });
+      // Les liens entre nos pages gardent la langue choisie.
+      document.querySelectorAll('[data-lang] a[href^="https://treeatcore.github.io/dracolune-legal/"]').forEach(function (a) {
+        a.search = '?lang=' + a.closest('[data-lang]').dataset.lang;
+      });
+      show(root.lang);
+    })();
+  </script>
 </body>
 </html>

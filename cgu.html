@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CGU, CGV et mentions légales — Dracolune</title>
+  <script>
+    // Langue : celle de l'adresse (?lang=en), sinon celle du navigateur. Rien n'est enregistré.
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      document.documentElement.lang = q === 'fr' || q === 'en' ? q : /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
+      document.documentElement.className = 'js';
+    })();
+  </script>
   <style>
     :root{--bg:#0e0a2a;--text:#e5e7eb;--muted:#a5a3c4;--line:rgba(255,255,255,.12);--accent:#ffc861;--accent2:#ffe3a1;--shadow:0 10px 30px rgba(0,0,0,.35)}
     *{box-sizing:border-box}
@@ -34,21 +42,29 @@
     input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit}
     :focus-visible{outline:3px solid #fff;outline-offset:2px}
     [hidden]{display:none}
+    .lang{display:flex;justify-content:flex-end;margin:0 0 14px}
+    .lang div{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(30,24,72,.6)}
+    .lang a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--text);font-weight:700;font-size:15px}
+    .lang a:hover{text-decoration:none;background:rgba(255,255,255,.08)}
+    .lang a[aria-current]{background:var(--accent);color:#2a1c08}
+    .js[lang=fr] [data-lang=en],.js[lang=en] [data-lang=fr]{display:none}
     footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center;padding-top:10px}
     @media (max-width:640px){.wrap{padding:20px 12px 56px}section,header{padding:14px}h2{font-size:16px}}
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav class="lang" aria-label="Langue / Language"><div><a href="?lang=fr" lang="fr" data-to="fr">Français</a><a href="?lang=en" lang="en" data-to="en">English</a></div></nav>
+    <div data-lang="fr" lang="fr">
     <header>
       <h1>Conditions générales d'utilisation et de vente, mentions légales</h1>
-      <p class="sub"><strong>Dracolune</strong> — En vigueur au <strong>29/12/2026</strong></p>
+      <p class="sub"><strong>Dracolune</strong> — En vigueur au <strong>30/12/2026</strong></p>
     </header>
     <main>
       <section>
         <h2><span class="dot"></span>1. Conditions générales d'utilisation</h2>
 <h3>1.1 Objet et acceptation</h3>
-<p>Ces CGU définissent les conditions d'utilisation du jeu <strong>Dracolune</strong> (« le Jeu »), édité sous la marque Treeatcore. Utiliser le Jeu implique de les accepter. Un mineur doit utiliser le Jeu avec l'accord d'un parent ou de son représentant légal.</p>
+<p>Ces CGU définissent les conditions d'utilisation du jeu <strong>Dracolune</strong> (« le Jeu »), édité sous la marque Treeatcore par l'éditeur indiqué au point 3 (« l'Éditeur »). Utiliser le Jeu implique de les accepter. Un mineur doit utiliser le Jeu avec l'accord d'un parent ou de son représentant légal.</p>
 <h3>1.2 Le Jeu</h3>
 <p>Dracolune est un jeu gratuit dans lequel on élève un dragon virtuel qui évolue en temps réel, même lorsque le Jeu est fermé. Il propose des publicités et pourra proposer des achats facultatifs. Aucun achat n'est nécessaire pour jouer.</p>
 <h3>1.3 Sauvegarde</h3>
@@ -89,7 +105,7 @@
 </ul>
 <p>Ces contenus s'utilisent uniquement dans le Jeu, sur un appareil Android compatible relié à Google Play. Une connexion internet est nécessaire pour acheter et restaurer.</p>
 <h3>2.2 Vendeur</h3>
-<p>Les achats passent par Google Play. Jusqu'au 28 février 2027, Google Play est le vendeur officiel en France et agit pour le compte de l'Éditeur. À partir du 1er mars 2027, selon les règles annoncées par Google, l'Éditeur est le vendeur direct.</p>
+<p>Les achats passent par Google Play. Jusqu'au 28 février 2027, Google Play est le vendeur officiel en France et agit pour le compte de l'Éditeur. À partir du 1er mars 2027, selon les règles annoncées par Google, l'Éditeur est le vendeur direct. Dans les autres pays, le vendeur est celui indiqué par Google Play au moment de l'achat.</p>
 <h3>2.3 Prix, commande et paiement</h3>
 <p>Le prix total, taxes comprises et en euros pour la France, est affiché avant la validation. La commande est passée lorsque l'acheteur confirme le paiement dans la fenêtre de Google Play, qui envoie ensuite un reçu. L'Éditeur ne reçoit jamais le numéro de carte.</p>
 <p>Un mineur doit avoir l'accord d'un parent ou de son représentant légal. Les parents peuvent exiger une authentification pour chaque achat dans les paramètres de Google Play.</p>
@@ -144,6 +160,134 @@
       </section>
     </main>
     <footer>&copy; Dracolune — Kropfitsch Thomas</footer>
+    </div>
+    <div data-lang="en" lang="en">
+    <header>
+      <h1>Terms of Use, Terms of Sale and Legal Notice</h1>
+      <p class="sub"><strong>Dracolune</strong> — Effective <strong>30 December 2026</strong></p>
+    </header>
+    <main>
+      <section>
+        <h2><span class="dot"></span>1. Terms of Use</h2>
+<p>This English version is provided for information. If it differs from the French version, the French version applies, without reducing the rights the law gives to consumers.</p>
+<h3>1.1 Purpose and acceptance</h3>
+<p>These Terms set out the conditions for using the game <strong>Dracolune</strong> (“the Game”), published under the Treeatcore brand by the publisher identified in section 3 (“the Publisher”). Using the Game means accepting them. A minor must use the Game with the agreement of a parent or legal guardian.</p>
+<h3>1.2 The Game</h3>
+<p>Dracolune is a free game in which you raise a virtual dragon that grows in real time, even when the Game is closed. It shows ads and may offer optional purchases. No purchase is needed to play.</p>
+<h3>1.3 Saved game</h3>
+<p>Your progress is saved on the device. The Publisher has no copy of it: uninstalling the Game, deleting its data or changing phones may cause it to be lost. Purchases that can be restored are recovered through the Google Play account used to pay for them.</p>
+<h3>1.4 Ads</h3>
+<ul>
+<li>Rewarded ads are optional, and the reward is announced beforehand. It is given if the ad is watched up to the point indicated.</li>
+<li>Their number is limited, and an ad may not be available.</li>
+<li>Full-screen ads may be shown only to players aged 16 and over.</li>
+</ul>
+<h3>1.5 How the Game is funded</h3>
+<p>The Game is free. It is funded by ads and, once they are offered, by optional purchases. Watching an ad earns the Publisher money. For players aged 16 and over who accept it, data may be used to personalise these ads, which can increase this income. Details are in the <a href="https://treeatcore.github.io/dracolune-legal/">privacy policy</a>.</p>
+<h3>1.6 Acceptable use</h3>
+<p>It is forbidden to disrupt the Game, bypass its protections, ads or purchases, extract its content or reverse-engineer it, except where the law allows it.</p>
+<h3>1.7 Intellectual property</h3>
+<p>The Game, its dragons, artwork, texts, logos and brand are protected. Any unauthorised reproduction or use is forbidden. Screenshots and gameplay videos shared for personal purposes are welcome. Some third-party sounds and software remain subject to their own licences.</p>
+<h3>1.8 Availability and liability</h3>
+<p>The Publisher takes reasonable steps to keep the Game working well, without guaranteeing that it will be entirely free of errors or interruptions. It may change the Game or temporarily suspend some services for maintenance or an update. It is not responsible for problems caused by the device, the network, third-party services or force majeure. The Game may contain links to external services, which have their own rules. Nothing in these Terms limits the rights the law gives to consumers.</p>
+<h3>1.9 Personal data</h3>
+<p>It is described in the <a href="https://treeatcore.github.io/dracolune-legal/">privacy policy</a>.</p>
+<h3>1.10 Support and complaints</h3>
+<p>Write to <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>, if possible stating the phone model, the Android version, the Game version and a description of the problem.</p>
+<h3>1.11 Changes to these Terms</h3>
+<p>These Terms may change. The “Effective” date is then updated. Purchases already made remain yours and subject to the conditions in force on the day of purchase.</p>
+<h3>1.12 Applicable law</h3>
+<p>These Terms are governed by French law. In the event of a dispute, an amicable solution is sought first. Failing that, the competent courts are those designated by law. A consumer living in another country keeps the protection of that country's mandatory rules.</p>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>2. Terms of Sale</h2>
+<h3>2.1 What is sold</h3>
+<div class="callout"><strong>No purchases are offered in the Game for now.</strong> These terms will apply once the Shop opens.</div>
+<p>They cover purchases made in the Game by consumers. All of them are digital content paid for <strong>once, with no subscription</strong>:</p>
+<ul>
+<li><strong>dragon eggs</strong>, for example the Storm Egg: they let you raise a new species. Each species can be raised only once;</li>
+<li><strong>the “No ads” option</strong>: it removes ads and gives the rewards without an ad, within the same limits;</li>
+<li><strong>support for the creator</strong>: it brings no advantage in the game and does not give entitlement to a tax reduction.</li>
+</ul>
+<p>This content can only be used in the Game, on a compatible Android device linked to Google Play. An internet connection is needed to buy and restore.</p>
+<h3>2.2 Seller</h3>
+<p>Purchases go through Google Play. Until 28 February 2027, Google Play is the official seller in France and acts on behalf of the Publisher. From 1 March 2027, under the rules announced by Google, the Publisher is the direct seller. In other countries, the seller is the one stated by Google Play at the time of purchase.</p>
+<h3>2.3 Price, order and payment</h3>
+<p>The total price is shown before you confirm, in the currency and with the taxes stated by Google Play for your country. The order is placed when the buyer confirms payment in the Google Play window, which then sends a receipt. The Publisher never receives the card number.</p>
+<p>A minor must have the agreement of a parent or legal guardian. Parents can require authentication for every purchase in the Google Play settings.</p>
+<h3>2.4 Delivery and restoration</h3>
+<p>The content is available in the Game as soon as Google Play confirms the payment, usually within moments. If it does not appear, tap the option to restore purchases in the Shop or write to <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>. Eggs and the “No ads” option are restored with the same Google Play account.</p>
+<h3>2.5 Right of withdrawal</h3>
+<p>The law generally gives 14 days to withdraw from a distance purchase. However, the Game's content is <strong>delivered immediately</strong>. Before paying, the buyer:</p>
+<ul>
+<li>expressly asks to receive the content straight away, without waiting for the 14 days to end;</li>
+<li>acknowledges that they <strong>then lose their right of withdrawal</strong>.</li>
+</ul>
+<p>Written confirmation of this agreement is provided. The purchase is then <strong>final</strong> and can no longer be cancelled for a simple change of mind (Article L. 221-28, 13° of the French Consumer Code).</p>
+<p>If this agreement was not obtained or confirmed, the buyer keeps their 14-day right of withdrawal from the date of purchase, without giving a reason and at no cost. It can be exercised on the page <a href="https://treeatcore.github.io/dracolune-legal/retractation.html">Withdraw from the contract here</a> or by writing to <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>. The Publisher confirms receipt by email without delay and refunds no later than 14 days after the request, using the same means of payment. Refunded content may be removed from the Game.</p>
+<p>This rule does not limit the legal guarantees in section 2.6, the refunds that <a href="https://support.google.com/googleplay/answer/2479637?hl=en" target="_blank" rel="noopener noreferrer">Google Play</a> may grant under its own rules, or any wider rights given by the law of your country.</p>
+<h3>2.6 Legal guarantees</h3>
+<p>The Publisher is liable for the conformity of the content sold and for hidden defects. To use these guarantees, write to <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a> or by post to the address given in the legal notice. The following is a translation of the wording required by French law.</p>
+<div class="callout">
+<p>The consumer has two years from the supply of the digital content or digital service to enforce the legal guarantee of conformity if a lack of conformity appears. During one year from the date of supply, the consumer is only required to prove the existence of the lack of conformity and not the date on which it appeared.</p>
+<p>The legal guarantee of conformity includes an obligation to provide all updates necessary to maintain the conformity of the digital content or digital service.</p>
+<p>The legal guarantee of conformity entitles the consumer to have the digital content or digital service brought into conformity without undue delay following their request, free of charge and without major inconvenience to them.</p>
+<p>The consumer may obtain a price reduction while keeping the digital content or digital service, or may end the contract and be refunded in full in return for giving up the digital content or digital service, if:</p>
+<p>1° The trader refuses to bring the digital content or digital service into conformity;</p>
+<p>2° Bringing the digital content or digital service into conformity is unjustifiably delayed;</p>
+<p>3° The digital content or digital service cannot be brought into conformity without costs imposed on the consumer;</p>
+<p>4° Bringing the digital content or digital service into conformity causes major inconvenience to the consumer;</p>
+<p>5° The lack of conformity of the digital content or digital service persists despite the trader's unsuccessful attempt to bring it into conformity.</p>
+<p>The consumer is also entitled to a price reduction or to termination of the contract where the lack of conformity is so serious that it justifies an immediate price reduction or termination. The consumer is then not required to first ask for the digital content or digital service to be brought into conformity.</p>
+<p>Where the lack of conformity is minor, the consumer is entitled to cancel the contract only if the contract does not provide for the payment of a price.</p>
+<p>Any period during which the digital content or digital service is unavailable in order to be brought back into conformity suspends the remaining guarantee period until the digital content or digital service is supplied in conformity again.</p>
+<p>The rights mentioned above result from the application of Articles L. 224-25-1 to L. 224-25-31 of the French Consumer Code.</p>
+<p>A trader who, in bad faith, obstructs the use of the legal guarantee of conformity is liable to a civil fine of up to 300,000 euros, which may be increased to 10% of average annual turnover (Article L. 242-18-1 of the French Consumer Code).</p>
+<p>The consumer also benefits from the legal guarantee against hidden defects under Articles 1641 to 1649 of the French Civil Code, for two years from the discovery of the defect. This guarantee gives entitlement to a price reduction if the digital content or digital service is kept, or to a full refund in return for giving up the digital content or digital service.</p>
+</div>
+<h3>2.7 Complaints</h3>
+<p>If you have a problem with a purchase, first write to <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>, stating the Google Play order number (it starts with “GPA”). The applicable law and competent courts are those in section 1.12.</p>
+<p>The contact details of the consumer mediator will be given here before the Shop opens.</p>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>3. Legal Notice</h2>
+<div class="table-wrap" role="region" aria-label="Legal notice" tabindex="0"><table><tbody>
+<tr><th>Publisher</th><td><strong>Kropfitsch Thomas EI</strong> (French sole trader, “micro-entreprise”), Treeatcore brand</td></tr>
+<tr><th>Registration</th><td><strong>RCS Paris 932 161 169</strong> (SIREN number: 932 161 169)</td></tr>
+<tr><th>VAT</th><td>VAT not applicable, Art. 293 B of the French General Tax Code</td></tr>
+<tr><th>Address</th><td>6 rue d'Armaillé, 75017 Paris, France</td></tr>
+<tr><th>Email</th><td><a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a></td></tr>
+<tr><th>Telephone</th><td><a href="tel:+33633384023">+33 6 33 38 40 23</a></td></tr>
+<tr><th>Publication director</th><td>Kropfitsch Thomas</td></tr>
+<tr><th>Distribution</th><td>Google Play (Google LLC), 1600 Amphitheatre Parkway, Mountain View, CA 94043, United States</td></tr>
+<tr><th>Hosting of the legal pages</th><td>GitHub Pages (GitHub, Inc.), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. Telephone: +1 877 448 4820</td></tr>
+</tbody></table></div>
+      </section>
+    </main>
+    <footer>&copy; Dracolune — Kropfitsch Thomas</footer>
+    </div>
   </div>
+  <script>
+    (function () {
+      var root = document.documentElement, titles = { fr: 'CGU, CGV et mentions légales — Dracolune', en: 'Terms and Legal Notice — Dracolune' };
+      function show(lang) {
+        root.lang = lang;
+        document.title = titles[lang];
+        document.querySelectorAll('[data-to]').forEach(function (a) {
+          if (a.dataset.to === lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      }
+      document.querySelectorAll('[data-to]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.to); history.replaceState(null, '', '?lang=' + a.dataset.to); });
+      });
+      // Les liens entre nos pages gardent la langue choisie.
+      document.querySelectorAll('[data-lang] a[href^="https://treeatcore.github.io/dracolune-legal/"]').forEach(function (a) {
+        a.search = '?lang=' + a.closest('[data-lang]').dataset.lang;
+      });
+      show(root.lang);
+    })();
+  </script>
 </body>
 </html>

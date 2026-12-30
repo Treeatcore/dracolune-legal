@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Renoncer à un achat — Dracolune</title>
+  <script>
+    // Langue : celle de l'adresse (?lang=en), sinon celle du navigateur. Rien n'est enregistré.
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      document.documentElement.lang = q === 'fr' || q === 'en' ? q : /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
+      document.documentElement.className = 'js';
+    })();
+  </script>
   <style>
     :root{--bg:#0e0a2a;--text:#e5e7eb;--muted:#a5a3c4;--line:rgba(255,255,255,.12);--accent:#ffc861;--accent2:#ffe3a1;--shadow:0 10px 30px rgba(0,0,0,.35)}
     *{box-sizing:border-box}
@@ -34,15 +42,23 @@
     input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit}
     :focus-visible{outline:3px solid #fff;outline-offset:2px}
     [hidden]{display:none}
+    .lang{display:flex;justify-content:flex-end;margin:0 0 14px}
+    .lang div{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(30,24,72,.6)}
+    .lang a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--text);font-weight:700;font-size:15px}
+    .lang a:hover{text-decoration:none;background:rgba(255,255,255,.08)}
+    .lang a[aria-current]{background:var(--accent);color:#2a1c08}
+    .js[lang=fr] [data-lang=en],.js[lang=en] [data-lang=fr]{display:none}
     footer{margin-top:16px;color:var(--muted);font-size:13px;text-align:center;padding-top:10px}
     @media (max-width:640px){.wrap{padding:20px 12px 56px}section,header{padding:14px}h2{font-size:16px}}
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav class="lang" aria-label="Langue / Language"><div><a href="?lang=fr" lang="fr" data-to="fr">Français</a><a href="?lang=en" lang="en" data-to="en">English</a></div></nav>
+    <div data-lang="fr" lang="fr">
     <header>
       <h1>Renoncer à un achat</h1>
-      <p class="sub"><strong>Dracolune</strong> — En vigueur au <strong>29/12/2026</strong></p>
+      <p class="sub"><strong>Dracolune</strong> — En vigueur au <strong>30/12/2026</strong></p>
     </header>
     <main>
       <section>
@@ -50,35 +66,20 @@
 <div class="callout"><strong>Aucun achat n'est proposé dans le Jeu pour le moment.</strong> Cette page servira lorsque la Boutique ouvrira.</div>
 <p>Les contenus de Dracolune sont livrés immédiatement. Si vous l'avez accepté avant de payer, en reconnaissant perdre votre droit de rétractation, et que cet accord vous a été confirmé, l'achat est définitif.</p>
 <p>Si ce n'est pas le cas, vous pouvez y renoncer ici pendant <strong>14 jours</strong> à partir de l'achat, sans donner de raison et sans frais. Pour un achat qui ne fonctionne pas, écrivez plutôt à <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a> : les garanties légales s'appliquent. Si vous êtes mineur, demandez à l'adulte qui a payé de remplir cette page.</p>
-<form id="f">
-<label for="n">Nom et prénom de l'acheteur</label><input id="n" autocomplete="name" required maxlength="120" />
-<label for="m">E-mail pour recevoir la confirmation</label><input id="m" type="email" autocomplete="email" required maxlength="160" />
-<label for="o">Numéro de commande (sur le reçu Google Play, commence par GPA)</label><input id="o" required maxlength="60" placeholder="GPA.1234-5678-9012-34567" />
-<label for="a">Achat concerné</label><input id="a" required maxlength="120" placeholder="Par exemple : Œuf d'orage" />
-<label for="d">Date de l'achat</label><input id="d" type="date" required />
+<form data-form="fr">
+<label for="fr-n">Nom et prénom de l'acheteur</label><input id="fr-n" name="n" autocomplete="name" required maxlength="120" />
+<label for="fr-m">E-mail pour recevoir la confirmation</label><input id="fr-m" name="m" type="email" autocomplete="email" required maxlength="160" />
+<label for="fr-o">Numéro de commande (sur le reçu Google Play, commence par GPA)</label><input id="fr-o" name="o" required maxlength="60" placeholder="GPA.1234-5678-9012-34567" />
+<label for="fr-a">Achat concerné</label><input id="fr-a" name="a" required maxlength="120" placeholder="Par exemple : Œuf d'orage" />
+<label for="fr-d">Date de l'achat</label><input id="fr-d" name="d" type="date" required />
 <p style="margin-top:18px"><button type="submit">Confirmer la rétractation</button></p>
 </form>
-<div id="ok" class="callout" role="status" hidden>
+<div class="callout ok" role="status" hidden>
 <p><strong>Dernière étape : envoyez l'e-mail.</strong> Votre messagerie doit s'ouvrir avec la demande déjà écrite. La demande est faite seulement quand cet e-mail est envoyé.</p>
 <p>Rien ne s'ouvre ? Copiez ce texte et envoyez-le à <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a> :</p>
-<p id="t" style="white-space:pre-line"></p>
+<p class="t" style="white-space:pre-line"></p>
 </div>
 <p>Cette page n'enregistre et n'envoie aucune donnée elle-même. Nous confirmons la réception par e-mail sans retard, avec la date et l'heure de votre demande, puis, si le droit de rétractation s'applique, nous remboursons au plus tard 14 jours après celle-ci.</p>
-<script>
-document.getElementById('f').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  var text = 'Je vous notifie par la présente ma rétractation du contrat portant sur l’achat ci-dessous.\n\n' +
-    'Achat : ' + v('a') + '\nNuméro de commande : ' + v('o') + '\nDate de l’achat : ' + v('d').split('-').reverse().join('/') +
-    '\nNom de l’acheteur : ' + v('n') + '\nE-mail pour la confirmation : ' + v('m') +
-    '\nDate de la demande : ' + new Date().toLocaleString('fr-FR');
-  document.getElementById('t').textContent = text;
-  document.getElementById('ok').hidden = false;
-  document.getElementById('ok').scrollIntoView({ block: 'nearest' });
-  location.href = 'mailto:contact.treeatcore@gmail.com?subject=' + encodeURIComponent('Dracolune : rétractation ' + v('o')) +
-    '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
-});
-</script>
       </section>
 
       <section>
@@ -99,6 +100,96 @@ document.getElementById('f').addEventListener('submit', function (e) {
       </section>
     </main>
     <footer>&copy; Dracolune — Kropfitsch Thomas EI</footer>
+    </div>
+    <div data-lang="en" lang="en">
+    <header>
+      <h1>Withdraw from a purchase</h1>
+      <p class="sub"><strong>Dracolune</strong> — Effective <strong>30 December 2026</strong></p>
+    </header>
+    <main>
+      <section>
+        <h2><span class="dot"></span>1. Your request</h2>
+<div class="callout"><strong>No purchases are offered in the Game for now.</strong> This page will be used once the Shop opens.</div>
+<p>Dracolune's content is delivered immediately. If you accepted this before paying, acknowledging that you would lose your right of withdrawal, and that agreement was confirmed to you, the purchase is final.</p>
+<p>If this is not the case, you can withdraw here within <strong>14 days</strong> of the purchase, without giving a reason and at no cost. For a purchase that does not work, write instead to <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>: the legal guarantees apply. If you are a minor, ask the adult who paid to fill in this page.</p>
+<form data-form="en">
+<label for="en-n">Buyer's full name</label><input id="en-n" name="n" autocomplete="name" required maxlength="120" />
+<label for="en-m">Email address for the confirmation</label><input id="en-m" name="m" type="email" autocomplete="email" required maxlength="160" />
+<label for="en-o">Order number (on the Google Play receipt, starts with GPA)</label><input id="en-o" name="o" required maxlength="60" placeholder="GPA.1234-5678-9012-34567" />
+<label for="en-a">Purchase concerned</label><input id="en-a" name="a" required maxlength="120" placeholder="For example: Storm Egg" />
+<label for="en-d">Date of purchase</label><input id="en-d" name="d" type="date" required />
+<p style="margin-top:18px"><button type="submit">Confirm withdrawal</button></p>
+</form>
+<div class="callout ok" role="status" hidden>
+<p><strong>Last step: send the email.</strong> Your email app should open with the request already written. The request is made only once that email is sent.</p>
+<p>Nothing opens? Copy this text and send it to <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>:</p>
+<p class="t" style="white-space:pre-line"></p>
+</div>
+<p>This page does not save or send any data itself. We confirm receipt by email without delay, with the date and time of your request, and then, if the right of withdrawal applies, we refund you no later than 14 days after it.</p>
+      </section>
+
+      <section>
+        <h2><span class="dot"></span>2. Model form</h2>
+<p>You can also use this model, by email or by post. It is not compulsory.</p>
+<div class="callout">
+<p><em>(Complete and return this form only if you wish to withdraw from the contract.)</em></p>
+<p>To Kropfitsch Thomas EI (Treeatcore), 6 rue d'Armaillé, 75017 Paris, France, <a href="mailto:contact.treeatcore@gmail.com">contact.treeatcore@gmail.com</a>:</p>
+<p>I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*)/for the provision of the following service (*):</p>
+<p>Ordered on (*)/received on (*):</p>
+<p>Name of consumer(s):</p>
+<p>Address of consumer(s):</p>
+<p>Signature of consumer(s) (only if this form is notified on paper):</p>
+<p>Date:</p>
+<p>(*) Delete as appropriate.</p>
+</div>
+<p>All the conditions are in the <a href="https://treeatcore.github.io/dracolune-legal/cgu.html">terms of sale</a>.</p>
+      </section>
+    </main>
+    <footer>&copy; Dracolune — Kropfitsch Thomas EI</footer>
+    </div>
   </div>
+  <script>
+    (function () {
+      var T = {
+        fr: { intro: 'Je vous notifie par la présente ma rétractation du contrat portant sur l’achat ci-dessous.', a: 'Achat : ', o: 'Numéro de commande : ', d: 'Date de l’achat : ', n: 'Nom de l’acheteur : ', m: 'E-mail pour la confirmation : ', now: 'Date de la demande : ', subject: 'Dracolune : rétractation ', locale: 'fr-FR' },
+        en: { intro: 'I hereby give notice that I withdraw from the contract for the purchase below.', a: 'Purchase: ', o: 'Order number: ', d: 'Date of purchase (YYYY-MM-DD): ', n: 'Buyer’s name: ', m: 'Email for the confirmation: ', now: 'Date of the request: ', subject: 'Dracolune: withdrawal ', locale: 'en-GB' }
+      };
+      document.querySelectorAll('form[data-form]').forEach(function (f) {
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var lang = f.dataset.form, t = T[lang], box = f.nextElementSibling;
+          var v = function (k) { return f.elements[k].value.trim(); };
+          var date = lang === 'fr' ? v('d').split('-').reverse().join('/') : v('d');
+          var text = t.intro + '\n\n' + t.a + v('a') + '\n' + t.o + v('o') + '\n' + t.d + date + '\n' + t.n + v('n') + '\n' + t.m + v('m') +
+            '\n' + t.now + new Date().toLocaleString(t.locale);
+          box.querySelector('.t').textContent = text;
+          box.hidden = false;
+          box.scrollIntoView({ block: 'nearest' });
+          location.href = 'mailto:contact.treeatcore@gmail.com?subject=' + encodeURIComponent(t.subject + v('o')) +
+            '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement, titles = { fr: 'Renoncer à un achat — Dracolune', en: 'Withdraw from a purchase — Dracolune' };
+      function show(lang) {
+        root.lang = lang;
+        document.title = titles[lang];
+        document.querySelectorAll('[data-to]').forEach(function (a) {
+          if (a.dataset.to === lang) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      }
+      document.querySelectorAll('[data-to]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.to); history.replaceState(null, '', '?lang=' + a.dataset.to); });
+      });
+      // Les liens entre nos pages gardent la langue choisie.
+      document.querySelectorAll('[data-lang] a[href^="https://treeatcore.github.io/dracolune-legal/"]').forEach(function (a) {
+        a.search = '?lang=' + a.closest('[data-lang]').dataset.lang;
+      });
+      show(root.lang);
+    })();
+  </script>
 </body>
 </html>
