@@ -1,1 +1,1 @@
-Pages légales de Dracolune
+Pages légales de Dracolune (français et anglais)
